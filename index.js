@@ -74,6 +74,24 @@ app.get('/jokebook/joke/:category/:id', (req, res) =>  {
     }
 });
 
+app.post('/jokebook/joke/:category', (req, res) =>  {
+    const joke = req.body
+    const response = req.params.response
+    const category = req.params.category
+    if (!categories.find(el => el === category)) {
+        res.json({
+            "error": `category ${category} does not exist`
+        })
+    } else {
+        let newJoke = {
+            'joke': joke,
+            'response': response
+        }
+        category === 'funnyJoke' ? funnyJoke.push(newJoke) : lameJoke.push(newJoke)
+    };
+});
+
+
 
 
 const PORT = process.env.PORT || 3000;
